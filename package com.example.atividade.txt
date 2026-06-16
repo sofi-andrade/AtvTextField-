@@ -1,0 +1,60 @@
+package com.example.atividade
+
+import android.os.Bundle
+import android.util.Log
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import com.example.atividade.ui.theme.AtividadeTheme
+
+
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+                    TelaPrincipal()
+                }
+            }
+        }
+
+
+@Composable
+fun Greeting(name: String, modifier: Modifier = Modifier ){
+    Text(
+        text = "Helle $name!",
+        modifier = modifier
+    )
+}
+
+@Composable
+fun TelaPrincipal(){
+    val valorInicial = remember {mutableStateOf("kkkk")}
+        Column(){
+            Greeting(
+                name = "Android"
+            )
+            TextField(value = valorInicial.value,  {
+                valorInicial.value = it
+                Log.i("######", it)
+        } )
+
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun GreetingPreview() {
+    AtividadeTheme {
+        TelaPrincipal()
+    }
+}
